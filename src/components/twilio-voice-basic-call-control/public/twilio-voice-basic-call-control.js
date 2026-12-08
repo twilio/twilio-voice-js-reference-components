@@ -157,7 +157,6 @@ class TwilioVoiceBasicCallControl extends HTMLElement {
       const participantContainer = document.createElement('div');
 
       participantContainer.innerHTML = `
-        <span>${content.label}: </span>
         <button
           id="${callSid}-hold"
           style="display: ${content.hold ? 'none' : 'inline-block'}"
@@ -188,6 +187,10 @@ class TwilioVoiceBasicCallControl extends HTMLElement {
           Remove Participant
         </button>
       `;
+
+      const label = document.createElement('span');
+      label.textContent = `${content.label}: `;
+      participantContainer.prepend(label);
 
       participantContainer
         .querySelector(`#${callSid}-hold`)

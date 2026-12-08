@@ -82,7 +82,7 @@ class TwilioVoiceMonitoring extends HTMLElement {
 
   #log(type, msg) {
     const p = document.createElement('p');
-    p.innerHTML = `${type}: ${msg}`;
+    p.textContent = `${type}: ${msg}`;
     this.#monitorLog.appendChild(p);
 
     this.#monitorLog.scrollTop = this.#monitorLog.scrollHeight;

@@ -49,7 +49,7 @@ class TwilioVoiceAIConversation extends HTMLElement {
 
   #log(msg) {
     const p = document.createElement('p');
-    p.innerHTML = msg;
+    p.textContent = msg;
     this.#conversationRelayLog.appendChild(p);
 
     this.#conversationRelayLog.scrollTop = this.#conversationRelayLog.scrollHeight;
